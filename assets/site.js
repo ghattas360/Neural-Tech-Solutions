@@ -17,16 +17,17 @@
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const header = document.querySelector('.site-header');
   const menuButton = document.querySelector('.menu-toggle');
+  const ar = document.documentElement.lang === 'ar';
   const nav = document.querySelector('#main-nav');
   const closeMenu = () => {
     nav?.classList.remove('is-open');
     menuButton?.setAttribute('aria-expanded', 'false');
-    menuButton?.setAttribute('aria-label', 'Open navigation');
+    menuButton?.setAttribute('aria-label', ar ? 'فتح القائمة' : 'Open navigation');
   };
   menuButton?.addEventListener('click', () => {
     const open = menuButton.getAttribute('aria-expanded') !== 'true';
     menuButton.setAttribute('aria-expanded', String(open));
-    menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    menuButton.setAttribute('aria-label', ar ? (open ? 'إغلاق القائمة' : 'فتح القائمة') : (open ? 'Close navigation' : 'Open navigation'));
     nav.classList.toggle('is-open', open);
   });
   document.addEventListener('keydown', (event) => {
@@ -91,6 +92,20 @@
       selectExample(tabs[targets[event.key]], true);
     });
   });
+
+  const audit = document.querySelector('[data-report-audit]');
+  if (audit) {
+    const checks = [...audit.querySelectorAll('input')];
+    function progress() {
+      const count = checks.filter(input => input.checked).length;
+      audit.querySelector('output').textContent = document.documentElement.lang === 'ar'
+        ? `اكتمل ${count} من ${checks.length}` : `${count} of ${checks.length} checked`;
+    }
+    audit.addEventListener('change', progress);
+    audit.querySelector('button').addEventListener('click', () => window.print());
+    audit.querySelector('.audit-tools').hidden = false;
+    progress();
+  }
 
   const calculator = document.querySelector('[data-calculator]');
   if (calculator) {

@@ -60,7 +60,8 @@ function initialize(stage) {
       raf = 0;
     }
     toggle.hidden = reduced.matches;
-    toggle.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
+    toggle.setAttribute('aria-label', document.documentElement.lang === 'ar' ?
+      (paused ? 'تشغيل الحركة' : 'إيقاف الحركة مؤقتاً') : (paused ? 'Play animation' : 'Pause animation'));
     toggle.setAttribute('aria-pressed', String(paused));
     const icon = toggle.querySelector('path');
     icon.setAttribute('d', paused ? 'M7 5L15 10L7 15Z' : 'M7 5v10M13 5v10');
