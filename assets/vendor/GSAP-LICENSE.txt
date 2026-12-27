@@ -1,0 +1,6 @@
+GSAP 3.15.1
+Copyright 2026, GreenSock. All rights reserved.
+
+Subject to the terms at https://gsap.com/standard-license/
+
+Original copyright and license headers are preserved in gsap.min.js and ScrollTrigger.min.js.

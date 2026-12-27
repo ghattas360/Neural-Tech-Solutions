@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="3 3 94 94">
+  <title>Neural Tech Solutions</title>
+  <defs>
+    <linearGradient id="main" gradientUnits="userSpaceOnUse" x1="6" y1="17" x2="91" y2="84">
+      <stop stop-color="#1346e9"/>
+      <stop offset=".25" stop-color="#1685ff"/>
+      <stop offset=".51" stop-color="#3857ff"/>
+      <stop offset=".78" stop-color="#5839ee"/>
+      <stop offset="1" stop-color="#8b52fc"/>
+    </linearGradient>
+    <linearGradient id="l" gradientUnits="userSpaceOnUse" x1="20" y1="39" x2="20" y2="95">
+      <stop stop-color="#0b2db9"/>
+      <stop offset="1" stop-color="#217aff"/>
+    </linearGradient>
+    <linearGradient id="r" gradientUnits="userSpaceOnUse" x1="82" y1="58" x2="82" y2="6">
+      <stop stop-color="#3213a4"/>
+      <stop offset="1" stop-color="#8b59fc"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#l)" d="M5 53C5 40 16 38 24 50L29 57V70C29 85 20 94 5 94Z"/>
+  <path fill="url(#r)" d="M95 47C95 60 84 62 76 50L71 43V30C71 15 80 6 95 6Z"/>
+  <path fill="url(#main)" d="M5 32C5 4 32 -2 47 19L71 54C81 69 91 66 95 56V68C95 96 68 102 53 81L29 46C19 31 9 34 5 44Z"/>
+</svg>
