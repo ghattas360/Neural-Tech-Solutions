@@ -68,6 +68,6 @@
     if (!anchor) return;
     if (anchor.id === 'open-email') track('email_draft_opened');
     else if (anchor.matches('[href^="mailto:"]')) track('email_link_clicked');
-    else if (anchor.matches('[href="contact.html"],[href^="contact.html?"]')) track('contact_clicked');
+    else if (anchor.matches('[href="contact"],[href^="contact?"]')) track('contact_clicked');
   });
 })();

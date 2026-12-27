@@ -1,5 +1,19 @@
 (() => {
   'use strict';
+  if (location.protocol === 'file:') {
+    // A downloaded copy needs physical filenames when opened without a server.
+    for (const link of document.querySelectorAll('a[href]')) {
+      const href = link.getAttribute('href');
+      const route = href.match(/^(\.\/|[a-z0-9-]+)([?#].*)?$/);
+      if (route) link.setAttribute('href', (route[1] === './' ? 'index' : route[1]) + '.html' + (route[2] || ''));
+    }
+  } else if (document.body.dataset.page !== '404' && /^https?:$/.test(location.protocol)) {
+    // Older bookmarks load the same document. Preserve the query, fragment and Back button.
+    const url = new URL(location.href);
+    url.pathname = url.pathname.replace(/\/index(?:\.html)?$/, '/').replace(/\.html$/, '');
+    if (url.pathname !== location.pathname) history.replaceState(history.state, '', url);
+  }
+
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const header = document.querySelector('.site-header');
   const menuButton = document.querySelector('.menu-toggle');
