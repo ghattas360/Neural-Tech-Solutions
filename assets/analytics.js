@@ -44,17 +44,22 @@
     }
     started = true;
     window.dataLayer = window.dataLayer || [];
-    tag('consent', 'default', {
-      analytics_storage: 'denied', ad_storage: 'denied',
-      ad_user_data: 'denied', ad_personalization: 'denied'
-    });
-    tag('consent', 'update', { analytics_storage: 'granted' });
-    tag('js', new Date());
-    tag('config', id, {
-      allow_google_signals: false,
-      allow_ad_personalization_signals: false,
+    // Set the clean URL before any command can trigger an automatic page view.
+    const page = {
       page_location: document.querySelector('link[rel="canonical"]').href,
       page_referrer: /^https?:/.test(document.referrer) ? new URL(document.referrer).origin : ''
+    };
+    tag('set', page);
+    // This function runs only after the visitor has granted analytics consent.
+    tag('consent', 'default', {
+      analytics_storage: 'granted', ad_storage: 'denied',
+      ad_user_data: 'denied', ad_personalization: 'denied'
+    });
+    tag('js', new Date());
+    tag('config', id, {
+      ...page,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
     });
     const script = document.createElement('script');
     script.async = true;
